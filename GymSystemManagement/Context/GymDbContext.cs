@@ -8,9 +8,13 @@ namespace GymSystemManagement.Context
 {
     public class GymDbContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    optionsBuilder.UseSqlServer();
+        //}
+        public GymDbContext(DbContextOptions<GymDbContext> options):base( options)
         {
-            optionsBuilder.UseSqlServer("server=.\\SQLEXPRESS01;Database=GymSystemManagement;Trusted_Connection=true;TrustServerCertificate=true");
+            
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder) //Fluent API
         {
