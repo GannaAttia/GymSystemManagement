@@ -16,5 +16,24 @@ namespace GymSystemManagement.Repositories.Classes
 
         public async Task<IEnumerable<Plan>> GetAllPlanAsync(CancellationToken ct = default)
         => await _gymDbContext.Plan.AsNoTracking().ToListAsync(ct);
+
+        public async  Task<Plan?> GetPlanByIdAsync(int Id, CancellationToken ct = default)
+        {
+            return await _gymDbContext.Plan.FindAsync([ Id ], ct);
+        }
+
+        public async Task<int> UpdateAsync(CancellationToken ct)
+        {
+            try
+            {
+                return await _gymDbContext.SaveChangesAsync(ct);
+
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return 0;
+            }
+        }
     }
 }

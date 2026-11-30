@@ -15,6 +15,8 @@ namespace GymSystemManagement
             builder.Services.AddControllersWithViews();
 
             builder.Services.AddScoped<IPlanRepository , PlanRepository>();
+            builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
+
             // make sure to make dispose for Db Connection
             builder.Services.AddDbContext<GymDbContext>(options => {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
