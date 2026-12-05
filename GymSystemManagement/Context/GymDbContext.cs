@@ -2,18 +2,23 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Identity.Client;
 using System.Net;
+using System.Reflection;
 
 namespace GymSystemManagement.Context
 {
     public class GymDbContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    optionsBuilder.UseSqlServer();
+        //}
+        public GymDbContext(DbContextOptions<GymDbContext> options):base( options)
         {
-            optionsBuilder.UseSqlServer("server=.;Database=GymSystemManagement;Trusted_Connection=true;TrustServerCertificate=true");
+            
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder) //Fluent API
         {
-
+            modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         }
 
             #region DbSets
