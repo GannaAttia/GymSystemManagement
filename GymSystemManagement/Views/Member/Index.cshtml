@@ -1,4 +1,9 @@
-﻿@if (TempData["SuccessMessage"] is not null || TempData["ErrorMessage"] is not null)
+﻿@model IEnumerable<MemberViewModel>
+@{
+    ViewData["Title"] = "Members ";
+}
+
+@if (TempData["SuccessMessage"] is not null || TempData["ErrorMessage"] is not null)
 {
     <div class="toasts" role="status" aria-live="polite">
         @if (TempData["SuccessMessage"] is not null)
