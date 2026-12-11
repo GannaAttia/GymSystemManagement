@@ -7,5 +7,9 @@ namespace GymSystemManagement.Services.Interfaces
     {
         Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default);
         Task<MemberDetailsViewModel> GetMemberDetailsAsync(int Id , CancellationToken ct = default);
+        Task<bool> AddAsync(CreateMemberViewModel createMember, CancellationToken ct = default);
+        Task<UpdateMemberViewModel> GetMemberToUpdateAsync(int Id, CancellationToken ct = default);
+        Task<bool> UpdateMemberAsyn(int Id, UpdateMemberViewModel updateMember, CancellationToken ct = default);
+        Task<bool> DeleteMemberAsync(int Id, CancellationToken ct = default);
     }
 }

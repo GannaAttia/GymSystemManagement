@@ -1,4 +1,5 @@
 using GymSystemManagement.Context;
+using GymSystemManagement.Profiles;
 using GymSystemManagement.Repositories.Classes;
 using GymSystemManagement.Repositories.Interfaces;
 using GymSystemManagement.Services.Classes;
@@ -15,6 +16,7 @@ namespace GymSystemManagement
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddAutoMapper(o => o.AddProfile(new MappingProfile()));
 
             builder.Services.AddScoped<IPlanRepository , PlanRepository>();
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
@@ -23,6 +25,7 @@ namespace GymSystemManagement
             
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            
             // make sure to make dispose for Db Connection
             builder.Services.AddDbContext<GymDbContext>(options => {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
