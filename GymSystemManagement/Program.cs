@@ -21,11 +21,13 @@ namespace GymSystemManagement
             builder.Services.AddScoped<IPlanRepository , PlanRepository>();
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
-            
-            
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            builder.Services.AddScoped<ISessionRepository , SessionRepository>();
+
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
-            
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
+
             // make sure to make dispose for Db Connection
             builder.Services.AddDbContext<GymDbContext>(options => {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));

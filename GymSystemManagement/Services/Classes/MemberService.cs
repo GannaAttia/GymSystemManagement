@@ -39,17 +39,7 @@ namespace GymSystemManagement.Services.Classes
         {
             var member = await  _memberRepository.GetByIdAsync(Id, ct);
             if (member is null) return null;
-            // Manual Mapping 
-            //var memberVM = new MemberDetailsViewModel()
-            //{
-            //    Id = member.Id,
-            //    Name = member.Name,
-            //    Email = member.Email,
-            //    Phone = member.Phone,
-            //    Gender = member.Gender.ToString(),
-            //    DateOfBirth =  member.DateOfBirth.ToString(),
-            //    Address = $"{member.Address.BuildingNumber} - {member.Address.Street} - {member.Address.Country}"
-            //};
+            
             var memberVM = _mapper.Map<MemberDetailsViewModel>(member);
             return memberVM;
         }
