@@ -1,7 +1,7 @@
 ﻿using GymSystemManagement.Enums;
 using System.ComponentModel.DataAnnotations;
 
-namespace GymSystemManagement.ViewModels
+namespace GymSystemManagement.ViewModels.Member
 {
     public class CreateMemberViewModel
     {

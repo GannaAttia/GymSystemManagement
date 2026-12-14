@@ -1,5 +1,5 @@
-﻿using GymSystemManagement.ViewModels.Trainers;
-using GymSystemManagement.ViewModels;
+﻿using GymSystemManagement.ViewModels;
+using GymSystemManagement.ViewModels.Trainer;
 
 namespace GymSystemManagement.Services.Interfaces
 {

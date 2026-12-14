@@ -1,8 +1,8 @@
 ﻿using AutoMapper;
-using GymSystemManagement.ViewModels.Trainers;
 using GymSystemManagement.Entities;
 using GymSystemManagement.Repositories.Interfaces;
 using GymSystemManagement.Services.Interfaces;
+using GymSystemManagement.ViewModels.Trainer;
 
 namespace GymSystemManagement.Services.Classes
 {

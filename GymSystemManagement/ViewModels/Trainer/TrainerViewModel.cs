@@ -1,4 +1,4 @@
-namespace GymSystemManagement.ViewModels.Trainers
+namespace GymSystemManagement.ViewModels.Trainer
 {
     public class TrainerViewModel
     {

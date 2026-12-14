@@ -1,5 +1,5 @@
 ﻿using GymSystemManagement.Services.Interfaces;
-using GymSystemManagement.ViewModels;
+using GymSystemManagement.ViewModels.Member;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using System.Threading.Tasks;

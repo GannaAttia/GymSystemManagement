@@ -1,5 +1,5 @@
 ﻿using GymSystemManagement.Services.Interfaces;
-using GymSystemManagement.ViewModels.Trainers;
+using GymSystemManagement.ViewModels.Trainer;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 

@@ -1,16 +1,18 @@
 using GymSystemManagement.Context;
+using GymSystemManagement.DataSeeding;
 using GymSystemManagement.Profiles;
 using GymSystemManagement.Repositories.Classes;
 using GymSystemManagement.Repositories.Interfaces;
 using GymSystemManagement.Services.Classes;
 using GymSystemManagement.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using System.Threading.Tasks;
 
 namespace GymSystemManagement
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -18,15 +20,20 @@ namespace GymSystemManagement
             builder.Services.AddControllersWithViews();
             builder.Services.AddAutoMapper(o => o.AddProfile(new MappingProfile()));
 
+            //Repository Dependency Injection
             builder.Services.AddScoped<IPlanRepository , PlanRepository>();
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
             builder.Services.AddScoped<ISessionRepository , SessionRepository>();
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
+            // Service Dependency Injection
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
+            builder.Services.AddScoped<IMembershipService, MembershipService>();
+            builder.Services.AddScoped<ISessionService, SessionService>();
 
             // make sure to make dispose for Db Connection
             builder.Services.AddDbContext<GymDbContext>(options => {
@@ -38,6 +45,9 @@ namespace GymSystemManagement
 
 
             var app = builder.Build();
+
+            // Data Seeding 
+            await app.MigrateAndSeed();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

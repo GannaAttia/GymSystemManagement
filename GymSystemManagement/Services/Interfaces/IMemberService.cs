@@ -1,5 +1,5 @@
 ﻿using GymSystemManagement.Entities;
-using GymSystemManagement.ViewModels;
+using GymSystemManagement.ViewModels.Member;
 
 namespace GymSystemManagement.Services.Interfaces
 {

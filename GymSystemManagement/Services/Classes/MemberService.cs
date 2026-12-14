@@ -2,7 +2,7 @@
 using GymSystemManagement.Entities;
 using GymSystemManagement.Repositories.Interfaces;
 using GymSystemManagement.Services.Interfaces;
-using GymSystemManagement.ViewModels;
+using GymSystemManagement.ViewModels.Member;
 
 namespace GymSystemManagement.Services.Classes
 {

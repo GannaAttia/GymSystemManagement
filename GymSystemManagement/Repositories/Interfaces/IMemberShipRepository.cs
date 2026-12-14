@@ -3,8 +3,8 @@ using System.Linq.Expressions;
 
 namespace GymSystemManagement.Repositories.Interfaces
 {
-    public interface IMemberShipRepository
+    public interface IMemberShipRepository :IGenericRepository<MemberShip>
     {
-        Task<bool> AnyAsync( Expression<Func<MemberShip , bool>> condition, CancellationToken ct);
+
     }
 }
