@@ -63,5 +63,7 @@ namespace GymSystemManagement.Repositories.Classes
                 return 0;
             }
         }
+
+        
     }
 }
