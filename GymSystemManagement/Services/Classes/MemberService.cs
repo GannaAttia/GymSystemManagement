@@ -10,9 +10,9 @@ namespace GymSystemManagement.Services.Classes
     {
         private readonly IMemberRepository _memberRepository;
         private readonly IMapper _mapper;   
-        private readonly IMemberShipRepository _memberShipRepository;
+        private readonly IGenericRepository<MemberShip> _memberShipRepository;
 
-        public MemberService(IMemberRepository memberRepository , IMapper mapper , IMemberShipRepository memberShip)
+        public MemberService(IMemberRepository memberRepository , IMapper mapper , IGenericRepository<MemberShip> memberShip)
         {
             _memberRepository = memberRepository;
             _mapper = mapper;
@@ -22,7 +22,7 @@ namespace GymSystemManagement.Services.Classes
         
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)
         {
-            var members = await _memberRepository.GetAllMembersAsync(ct);
+            var members = await _memberRepository.GetAllAsync(ct);
             var memberVM = members.Select(m => new MemberViewModel
             {
                 Id = m.Id,

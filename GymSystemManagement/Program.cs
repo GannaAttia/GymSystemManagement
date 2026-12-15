@@ -21,12 +21,12 @@ namespace GymSystemManagement
             builder.Services.AddAutoMapper(o => o.AddProfile(new MappingProfile()));
 
             //Repository Dependency Injection
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             builder.Services.AddScoped<IPlanRepository , PlanRepository>();
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
             builder.Services.AddScoped<ISessionRepository , SessionRepository>();
-            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
             // Service Dependency Injection
             builder.Services.AddScoped<IPlanService, PlanService>();
