@@ -6,7 +6,7 @@ namespace GymSystemManagement.Repositories.Interfaces
 {
     public interface IMemberRepository :IGenericRepository<Member>
     {
-        
+        Task<string?> GetPhoto(int memberId, CancellationToken ct);
         
     }
 }

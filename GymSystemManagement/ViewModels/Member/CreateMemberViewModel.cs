@@ -38,6 +38,7 @@ namespace GymSystemManagement.ViewModels.Member
         [StringLength(150, MinimumLength = 2, ErrorMessage = "Street must be between 2 and 150 characters.")]
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "Street can only contain letters and spaces.")]
         public string Street { get; set; }
-        public string? PhotoFile { get; set; }
+        [Required(ErrorMessage ="Profile Picture is required")]
+        public IFormFile PhotoFile { get; set; }
     }
 }
