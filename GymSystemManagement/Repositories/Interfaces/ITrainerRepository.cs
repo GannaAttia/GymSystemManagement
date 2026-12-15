@@ -4,7 +4,7 @@ using System.Linq.Expressions;
 
 namespace GymSystemManagement.Repositories.Interfaces
 {
-    public interface ITrainerRepository
+    public interface ITrainerRepository : IGenericRepository<Trainer>
     {
         Task<IEnumerable<Trainer>> GetAllTrainersAsync(CancellationToken ct = default);
         Task<Trainer?> GetTrainerById(int Id, CancellationToken ct = default);

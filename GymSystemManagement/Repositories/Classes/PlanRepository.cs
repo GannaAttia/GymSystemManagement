@@ -6,11 +6,11 @@ using System.Linq.Expressions;
 
 namespace GymSystemManagement.Repositories.Classes
 {
-    public class PlanRepository : IPlanRepository
+    public class PlanRepository : GenericRepository<Plan>,IPlanRepository
     {
         // GymDbContext is Abstraction by default so no need of Interface here 
         private readonly GymDbContext _gymDbContext; 
-        public PlanRepository(GymDbContext gymDbContext)
+        public PlanRepository(GymDbContext gymDbContext):base(gymDbContext)
         {
             _gymDbContext = gymDbContext;
         }

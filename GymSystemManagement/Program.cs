@@ -35,7 +35,7 @@ namespace GymSystemManagement
             builder.Services.AddScoped<IMembershipService, MembershipService>();
             builder.Services.AddScoped<ISessionService, SessionService>();
             builder.Services.AddScoped<IAttachmentService , AttachmentService>();
-
+            builder.Services.AddScoped<IAnalyticalService , AnalyticalService>();
             // make sure to make dispose for Db Connection
             builder.Services.AddDbContext<GymDbContext>(options => {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
