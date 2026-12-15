@@ -18,10 +18,10 @@ namespace GymSystemManagement.Controllers
 
 
         #region Get All Members
-            public async Task<IActionResult> Index(CancellationToken ct)
+            public async Task<IActionResult> Index(string? search,CancellationToken ct)
             {
-                var result = await _memberService.GetAllMembersAsync(ct);
-                
+                var result = await _memberService.GetAllMembersAsync(search,ct);
+                ViewData["Search"] = search; 
                 return View(result);
             }
 

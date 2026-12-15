@@ -1,11 +1,12 @@
 ﻿using GymSystemManagement.Entities;
 using GymSystemManagement.ViewModels.Member;
+using System.Linq.Expressions;
 
 namespace GymSystemManagement.Services.Interfaces
 {
     public interface IMemberService
     {
-        Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default);
+        Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(string?search ,CancellationToken ct = default);
         Task<MemberDetailsViewModel> GetMemberDetailsAsync(int Id , CancellationToken ct = default);
         Task<bool> AddAsync(CreateMemberViewModel createMember, CancellationToken ct = default);
         Task<UpdateMemberViewModel> GetMemberToUpdateAsync(int Id, CancellationToken ct = default);

@@ -3,6 +3,7 @@ using GymSystemManagement.Entities;
 using GymSystemManagement.Repositories.Interfaces;
 using GymSystemManagement.Services.Interfaces;
 using GymSystemManagement.ViewModels.Member;
+using System.Linq.Expressions;
 
 namespace GymSystemManagement.Services.Classes
 {
@@ -22,8 +23,11 @@ namespace GymSystemManagement.Services.Classes
         }
 
         
-        public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)
+        public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(string?search,CancellationToken ct = default)
         {
+            Expression<Func<Member, bool>>? filter = string.IsNullOrEmpty(search) ? null :
+                M => M.Name.Contains(search) || M.Phone.Contains(search);
+
             var members = await _memberRepository.GetAllAsync(ct);
             var memberVM = members.Select(m => new MemberViewModel
             {
